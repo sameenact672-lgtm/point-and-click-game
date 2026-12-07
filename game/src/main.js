@@ -25,58 +25,44 @@
     click('#keypadOk');
   }
 
-  /* 从码头一路玩到塔顶点灯：每一步都走真实的点击逻辑 */
+  /* 剧本分步跑：场景切换有 180ms 淡出，每步间隔 260ms 等切换落地 */
+  function runSteps(steps) {
+    var i = 0;
+    function next() {
+      if (i >= steps.length) return;
+      steps[i++]();
+      setTimeout(next, 260);
+    }
+    next();
+  }
+  function hs(id) { return function () { clickHotspot(id); }; }
+  function it(id) { return function () { clickItem(id); }; }
+  function nav() { return function () { click('#nextBtn'); }; }
+  function keypad() { return function () { pressKeypad(D.DRAWER_CODE); }; }
+
+  /* 从码头一路玩到塔顶点灯：每一步都走真实的点击逻辑。第一下先点海上的船——守夜人开工先看船，这是标准通关的第一步 */
   function playToEnd() {
-    clickHotspot('crate');
-    clickHotspot('oilBarrel');
-    clickItem('oil');
-    clickItem('lamp');
-    clickHotspot('door');
-    click('#nextBtn');
-    clickHotspot('darkHall');
-    clickHotspot('diary');
-    clickHotspot('drawer');
-    pressKeypad(D.DRAWER_CODE);
-    clickHotspot('stairs');
-    click('#nextBtn');
-    clickHotspot('cabinet');
-    clickHotspot('generator');
-    clickHotspot('generator');
-    clickHotspot('lampDoor');
-    click('#nextBtn');
-    clickHotspot('lensMount');
-    clickHotspot('wick');
+    runSteps([
+      hs('ship'), hs('crate'), hs('oilBarrel'), it('oil'), it('lamp'), hs('door'), nav(),
+      hs('darkHall'), hs('diary'), hs('drawer'), keypad(), hs('stairs'), nav(),
+      hs('cabinet'), hs('generator'), hs('generator'), hs('lampDoor'), nav(),
+      hs('lensMount'), hs('wick')
+    ]);
   }
 
   function playToMachine() {
-    clickHotspot('crate');
-    clickHotspot('oilBarrel');
-    clickItem('oil');
-    clickItem('lamp');
-    clickHotspot('door');
-    click('#nextBtn');
-    clickHotspot('darkHall');
-    clickHotspot('diary');
-    clickHotspot('drawer');
-    pressKeypad(D.DRAWER_CODE);
-    clickHotspot('stairs');
-    click('#nextBtn');
-    clickHotspot('cabinet');
-    clickHotspot('generator');
-    clickHotspot('generator');
+    runSteps([
+      hs('ship'), hs('crate'), hs('oilBarrel'), it('oil'), it('lamp'), hs('door'), nav(),
+      hs('darkHall'), hs('diary'), hs('drawer'), keypad(), hs('stairs'), nav(),
+      hs('cabinet'), hs('generator'), hs('generator')
+    ]);
   }
 
   function playToHall() {
-    clickHotspot('crate');
-    clickHotspot('oilBarrel');
-    clickItem('oil');
-    clickItem('lamp');
-    clickHotspot('door');
-    click('#nextBtn');
-    clickHotspot('darkHall');
-    clickHotspot('diary');
-    clickHotspot('drawer');
-    pressKeypad(D.DRAWER_CODE);
+    runSteps([
+      hs('ship'), hs('crate'), hs('oilBarrel'), it('oil'), it('lamp'), hs('door'), nav(),
+      hs('darkHall'), hs('diary'), hs('drawer'), keypad()
+    ]);
   }
 
   function driveShot(shot) {

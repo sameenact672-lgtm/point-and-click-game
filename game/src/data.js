@@ -64,6 +64,9 @@
           act: 'stairs' },
         { id: 'portrait', label: '老照片', icon: '🖼️', x: 50, y: 34,
           line: '墙上的老照片：1897 年，灯塔落成那天，全村人都站在塔下笑。', needsLit: true,
+          act: 'flavor' },
+        { id: 'wallClock', label: '挂钟', icon: '🕰️', x: 11, y: 29,
+          line: '挂钟停在十二点零五分——灯灭的那一刻，它就停在那儿了。', needsLit: true,
           act: 'flavor' }
       ]
     },
@@ -81,6 +84,9 @@
           act: 'generator' },
         { id: 'gauge', label: '仪表盘', icon: '🎛️', x: 85, y: 34,
           line: '仪表盘的指针停在零上。没电，什么都动不了。',
+          act: 'flavor' },
+        { id: 'poster', label: '旧海报', icon: '📜', x: 35, y: 28,
+          line: '墙上贴着张旧海报，是守塔人守则：「灯灭之时，人不离塔。」字都褪色了，话还管用。',
           act: 'flavor' },
         { id: 'lampDoor', label: '灯室的门', icon: '🚪', x: 89, y: 67,
           line: '这扇门通向灯室，门后就是塔顶。',
@@ -110,7 +116,7 @@
   function keeperHint(state) {
     if (state.won) return '灯亮了，海也亮了。今晚可以睡个好觉了。';
     if (state.scene === 'lampRoom') {
-      if (!state.lensInstalled) return '透镜还没装。工具柜里找找，我记得有一块备用的。';
+      if (!state.lensInstalled) return '透镜还没装。回机械室的工具柜找找，我记得有一块备用的。';
       return '透镜装好了！就差一星火——火柴，擦一下，点灯芯。';
     }
     if (state.scene === 'machine') {

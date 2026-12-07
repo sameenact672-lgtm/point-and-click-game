@@ -273,13 +273,14 @@
   /* ---- 物品栏：选中、组合 ---- */
   function clickItem(itemId) {
     var st = S.state;
-    st.clicks += 1;
+    /* 点击口径（第 5 轮与 muse 定准）：只计场景热点点击和物品组合，单纯选中物品不计 */
     if (st.selectedItem === itemId) {
       st.selectedItem = null;
       R.renderInventory();
       return;
     }
     if (st.selectedItem) {
+      st.clicks += 1;
       var first = st.selectedItem;
       var second = itemId;
       st.selectedItem = null;
@@ -308,19 +309,63 @@
   }
 
   /* ---- 场景切换 ---- */
+  var sceneSwitching = false;
   function goScene(index) {
     var st = S.state;
+    /* 第 7 轮：切换中防连点，连点不再跳场景 */
+    if (sceneSwitching) return;
     if (index < 0 || index > st.unlockedScene || index >= D.SCENES.length) return;
-    st.sceneIndex = index;
-    st.scene = D.SCENES[index].id;
-    st.selectedItem = null;
-    R.renderAll();
-    R.say('守夜人', D.SCENES[index].intro);
-    blip('click');
+    sceneSwitching = true;
+    /* 第 6 轮：场景切换先淡出再淡入 */
+    var stage = document.getElementById('stage');
+    stage.classList.add('scene-leaving');
+    setTimeout(function () {
+      st.sceneIndex = index;
+      st.scene = D.SCENES[index].id;
+      st.selectedItem = null;
+      R.renderAll();
+      R.say('守夜人', D.SCENES[index].intro);
+      blip('click');
+      stage.classList.remove('scene-leaving');
+      sceneSwitching = false;
+    }, 180);
   }
 
   /* ---- 接线 ---- */
+  /* 第 6 轮：同场景 30 秒无进展，守夜人按钮闪一下并主动给提示 */
+  var lastProgressSig = null;
+  var lastProgressAt = Date.now();
+  function progressSig() {
+    var st = S.state;
+    return [st.scene, st.minutes, st.inventory.join(','), st.hasKey, st.doorUnlocked,
+      st.hallLit, st.diaryRead, st.drawerOpen, st.hasGear, st.gearInstalled, st.powerOn,
+      st.hasLens, st.lensInstalled, st.lampLit, st.won].join('|');
+  }
+  function startIdleWatcher() {
+    lastProgressSig = progressSig();
+    lastProgressAt = Date.now();
+    setInterval(function () {
+      var st = S.state;
+      if (st.won) return;
+      var sig = progressSig();
+      if (sig !== lastProgressSig) {
+        lastProgressSig = sig;
+        lastProgressAt = Date.now();
+        return;
+      }
+      if (Date.now() - lastProgressAt >= 30000) {
+        lastProgressAt = Date.now();
+        var kb = document.getElementById('keeperBtn');
+        kb.classList.add('hint-flash');
+        setTimeout(function () { kb.classList.remove('hint-flash'); }, 2600);
+        R.say('守夜人', D.keeperHint(st));
+        blip('click');
+      }
+    }, 1000);
+  }
+
   function bindEvents() {
+    startIdleWatcher();
     document.getElementById('hotspots').addEventListener('click', function (e) {
       var t = e.target.closest('.hotspot');
       if (!t) return;
@@ -334,7 +379,7 @@
     });
     document.getElementById('keeperBtn').addEventListener('click', function () {
       var st = S.state;
-      st.clicks += 1;
+      /* 第 6 轮口径：点守夜人问提示不计点击数 */
       R.say('守夜人', D.keeperHint(st));
       blip('click');
     });

@@ -44,7 +44,8 @@
       '<path d="M0 420 Q60 408 120 420 T240 420 T360 420 T480 420 T600 420 T720 420 T840 420 T960 420"/>' +
       '<path d="M0 470 Q80 458 160 470 T320 470 T480 470 T640 470 T800 470 T960 470"/>' +
       '<path d="M0 520 Q70 510 140 520 T280 520 T420 520 T560 520 T700 520 T840 520 T960 520"/></g>' +
-      '<g opacity=".85"><path d="M90 372 L170 372 L158 384 L102 384 Z" fill="#0d1526"/><rect x="126" y="344" width="4" height="30" fill="#0d1526"/><path d="M130 346 L156 372 L130 372 Z" fill="#131f38"/><circle cx="128" cy="340" r="3" fill="#ffb84d" opacity=".8"/></g>' +
+      '<g class="moon-shimmer" stroke="#c9d6e8" stroke-width="3" stroke-linecap="round" opacity=".5"><line x1="128" y1="404" x2="172" y2="404"/><line x1="118" y1="436" x2="182" y2="436"/><line x1="130" y1="468" x2="170" y2="468"/><line x1="122" y1="500" x2="178" y2="500"/></g>' +
+      '<g class="ship-bob" opacity=".85"><path d="M90 372 L170 372 L158 384 L102 384 Z" fill="#0d1526"/><rect x="126" y="344" width="4" height="30" fill="#0d1526"/><path d="M130 346 L156 372 L130 372 Z" fill="#131f38"/><circle cx="128" cy="340" r="3" fill="#ffb84d" opacity=".8"/></g>' +
       '<g><ellipse cx="685" cy="110" rx="95" ry="70" fill="rgba(190,205,255,.14)"/>' +
       '<rect x="610" y="150" width="150" height="16" rx="4" fill="#55639f"/>' +
       '<path d="M625 150 L635 470 L735 470 L745 150 Z" fill="#5a6aa8"/>' +
@@ -71,7 +72,7 @@
       '<g><ellipse cx="128" cy="552" rx="20" ry="7" fill="#6b4a1e"/><rect x="108" y="552" width="40" height="26" rx="4" fill="#7a5220" stroke="#3a2a10" stroke-width="2"/><ellipse cx="128" cy="552" rx="20" ry="7" fill="#4a3419"/></g>' +
       '<g><path d="M545 528 L650 528 L640 596 L556 596 Z" fill="rgba(120,140,180,.16)" stroke="#6b7a9e" stroke-width="2"/>' +
       '<g stroke="#6b7a9e" stroke-width="1.5"><line x1="570" y1="528" x2="576" y2="596"/><line x1="598" y1="528" x2="600" y2="596"/><line x1="624" y1="528" x2="622" y2="596"/><line x1="545" y1="550" x2="650" y2="550"/><line x1="548" y1="573" x2="646" y2="573"/></g></g>' +
-      '<g><rect x="908" y="528" width="14" height="66" rx="5" fill="#4a3419" stroke="#2c1f0e" stroke-width="2"/><circle cx="915" cy="528" r="9" fill="#3a2c17"/><g fill="none" stroke="#8a7a45" stroke-width="3"><circle cx="915" cy="588" r="12"/><circle cx="915" cy="588" r="6"/></g></g>' +
+      '<g transform="translate(-30,-4)"><rect x="908" y="528" width="14" height="66" rx="5" fill="#4a3419" stroke="#2c1f0e" stroke-width="2"/><circle cx="915" cy="528" r="9" fill="#3a2c17"/><g fill="none" stroke="#8a7a45" stroke-width="3"><circle cx="915" cy="588" r="12"/><circle cx="915" cy="588" r="6"/></g></g>' +
       '<g fill="#8a7a45"><circle cx="250" cy="536" r="2.5"/><circle cx="250" cy="586" r="2.5"/><circle cx="560" cy="536" r="2.5"/><circle cx="780" cy="536" r="2.5"/><circle cx="780" cy="586" r="2.5"/></g>' +
       '</g>' +
       '</svg>';
@@ -104,6 +105,7 @@
       '<g><rect x="86" y="428" width="86" height="12" rx="4" fill="#4a3419"/><rect x="96" y="440" width="10" height="40" fill="#3a2c17"/><rect x="152" y="440" width="10" height="40" fill="#3a2c17"/>' +
       '<rect x="98" y="404" width="26" height="24" rx="2" fill="#7a5220" stroke="#3a2a10" stroke-width="2"/><rect x="126" y="410" width="26" height="18" rx="2" fill="#5e3d16" stroke="#3a2a10" stroke-width="2"/>' +
       '<rect x="140" y="386" width="8" height="18" rx="2" fill="#e8e0c8"/><ellipse cx="144" cy="384" rx="5" ry="7" fill="#ffd27a"/></g>' +
+      '<g><circle cx="106" cy="174" r="34" fill="#171208" stroke="#c9a13a" stroke-width="3"/><circle cx="106" cy="174" r="27" fill="#e8e0c8"/><g stroke="#2c2113" stroke-width="3" stroke-linecap="round"><line x1="106" y1="174" x2="108" y2="161"/><line x1="106" y1="174" x2="116" y2="157"/></g><circle cx="106" cy="174" r="3.5" fill="#2c2113"/><path d="M92 150 L103 167 L97 179 L111 197" fill="none" stroke="#5a4a30" stroke-width="1.6"/></g>' +
       '<rect x="0" y="480" width="960" height="120" fill="#2c2113"/>' +
       '<g stroke="#4a3419" stroke-width="2"><line x1="0" y1="520" x2="960" y2="520"/><line x1="0" y1="560" x2="960" y2="560"/></g>' +
       '<g><line x1="72" y1="482" x2="98" y2="566" stroke="#8a7a45" stroke-width="5" stroke-linecap="round"/>' +
@@ -119,9 +121,11 @@
       '<rect x="552" y="344" width="106" height="52" rx="4" fill="#5e4423"/><rect x="552" y="408" width="106" height="58" rx="4" fill="#5e4423"/>' +
       '<circle cx="605" cy="370" r="6" fill="#ffb84d"/><circle cx="605" cy="437" r="6" fill="#ffb84d"/></g>' +
       '<g><rect x="790" y="120" width="120" height="360" rx="8" fill="#1c150c" stroke="#3a2c17" stroke-width="4"/>' +
-      '<rect x="794" y="150" width="3" height="310" fill="rgba(255,210,122,.4)"/><rect x="800" y="474" width="100" height="5" fill="rgba(255,210,122,.5)"/>' +
+      '<rect x="794" y="150" width="3" height="322" fill="rgba(255,210,122,.4)"/><rect x="800" y="474" width="100" height="5" fill="rgba(255,210,122,.5)"/>' +
       '<rect x="828" y="138" width="44" height="20" rx="3" fill="#6b5a2e" stroke="#c9a13a" stroke-width="2"/><text x="850" y="153" text-anchor="middle" fill="#ffd27a" font-size="13">上楼</text>' +
-      '<g stroke="#3a2c17" stroke-width="3"><line x1="790" y1="200" x2="910" y2="200"/><line x1="790" y1="280" x2="910" y2="280"/><line x1="790" y1="360" x2="910" y2="360"/></g></g>' +
+      '<g stroke="#3a2c17" stroke-width="3"><line x1="790" y1="200" x2="910" y2="200"/><line x1="790" y1="280" x2="910" y2="280"/><line x1="790" y1="360" x2="910" y2="360"/></g>' +
+      '<g stroke="#0f0b06" stroke-width="2" opacity=".75"><line x1="818" y1="368" x2="818" y2="466"/><line x1="850" y1="368" x2="850" y2="466"/><line x1="882" y1="368" x2="882" y2="466"/></g>' +
+      '<g stroke="#5e4423" stroke-width="1.5" opacity=".8"><line x1="824" y1="368" x2="824" y2="466"/><line x1="856" y1="368" x2="856" y2="466"/><line x1="888" y1="368" x2="888" y2="466"/></g></g>' +
       '<g><line x1="480" y1="0" x2="480" y2="86" stroke="#3a2c17" stroke-width="4"/>' +
       '<path d="M462 86 L498 86 L492 118 L468 118 Z" fill="#2c2113" stroke="#6b5a2e" stroke-width="2"/>' +
       '<ellipse cx="480" cy="112" rx="14" ry="10" fill="' + (lit ? '#ffd27a' : '#3a3f5e') + '"/></g>' +
@@ -151,11 +155,14 @@
       '<g fill="#2c3040"><circle cx="60" cy="90" r="16"/><circle cx="240" cy="90" r="16"/><circle cx="420" cy="90" r="16"/><circle cx="600" cy="90" r="16"/><circle cx="780" cy="90" r="16"/><circle cx="900" cy="90" r="16"/></g>' +
       '<g>' +
       '<rect x="852" y="16" width="88" height="48" rx="6" fill="#1a1c26" stroke="#4a5068" stroke-width="3"/>' +
-      '<g stroke="#4a5068" stroke-width="3"><line x1="860" y1="28" x2="932" y2="28"/><line x1="860" y1="40" x2="932" y2="40"/><line x1="860" y1="52" x2="932" y2="52"/></g>' +
+      '<g stroke="#4a5068" stroke-width="3"><line x1="860" y1="28" x2="892" y2="28"/><line x1="860" y1="40" x2="892" y2="40"/><line x1="860" y1="52" x2="892" y2="52"/></g>' +
+      '<circle cx="908" cy="30" r="5" fill="' + (state.powerOn ? '#7dd87d' : '#3a3f5e') + '"/><circle cx="926" cy="30" r="5" fill="' + (state.powerOn ? '#ffb84d' : '#3a3f5e') + '"/>' +
+      '<g><circle cx="917" cy="50" r="8" fill="#0d1020" stroke="#8a7a45" stroke-width="2"/><line x1="917" y1="50" x2="922" y2="45" stroke="#ffb84d" stroke-width="2" stroke-linecap="round"/></g>' +
       '<g fill="none" stroke="#4a5068" stroke-width="4"><circle cx="64" cy="52" r="26"/><circle cx="64" cy="52" r="17"/><circle cx="64" cy="52" r="8"/></g><circle cx="64" cy="52" r="4" fill="#c9a13a"/>' +
       '<g stroke="#6b7a9e" stroke-width="4" fill="none"><line x1="250" y1="0" x2="250" y2="74"/><line x1="700" y1="0" x2="700" y2="74"/></g>' +
       '<g fill="none" stroke="#8a7a45" stroke-width="3"><circle cx="250" cy="82" r="7"/><circle cx="700" cy="82" r="7"/></g>' +
       '<path d="M250 89 q0 10 -8 10 M700 89 q0 10 8 10" stroke="#8a7a45" stroke-width="3" fill="none"/>' +
+      '<g><rect x="298" y="136" width="76" height="64" fill="#cfc39f" stroke="#6b5a2e" stroke-width="2"/><rect x="306" y="144" width="60" height="10" fill="#8a3b2e"/><rect x="306" y="162" width="60" height="4" fill="#7a7260"/><rect x="306" y="172" width="48" height="4" fill="#7a7260"/><rect x="306" y="182" width="54" height="4" fill="#7a7260"/><circle cx="336" cy="140" r="3" fill="#c9a13a"/><path d="M352 200 L374 178 L374 200 Z" fill="#efe8d0" stroke="#6b5a2e" stroke-width="1.5"/></g>' +
       '<g><line x1="330" y1="0" x2="330" y2="44" stroke="#3a3f4e" stroke-width="4"/><rect x="318" y="44" width="24" height="30" rx="4" fill="#2c3040" stroke="#6b7a9e" stroke-width="2"/><ellipse cx="330" cy="66" rx="7" ry="9" fill="#3a3f5e"/></g>' +
       '<g><circle cx="360" cy="112" r="20" fill="#1a1c26" stroke="#8a7a45" stroke-width="3"/><circle cx="360" cy="112" r="14" fill="#d8d2b8"/><line x1="360" y1="112" x2="371" y2="101" stroke="#8a2f23" stroke-width="2.5" stroke-linecap="round"/><circle cx="360" cy="112" r="3" fill="#2c2113"/></g>' +
       '<g><line x1="560" y1="90" x2="560" y2="96" stroke="#6b7a9e" stroke-width="4"/><circle cx="560" cy="112" r="16" fill="none" stroke="#c9a13a" stroke-width="4"/><g stroke="#c9a13a" stroke-width="3"><line x1="544" y1="112" x2="576" y2="112"/><line x1="560" y1="96" x2="560" y2="128"/><line x1="549" y1="101" x2="571" y2="123"/><line x1="571" y1="101" x2="549" y2="123"/></g><circle cx="560" cy="112" r="4" fill="#c9a13a"/></g>' +
@@ -190,10 +197,10 @@
 
   function paintLampRoom(state) {
     var lens = state.lensInstalled
-      ? '<ellipse cx="480" cy="250" rx="66" ry="86" fill="rgba(180,220,255,.34)" stroke="#c9d6e8" stroke-width="4"/><ellipse cx="462" cy="222" rx="20" ry="30" fill="rgba(255,255,255,.5)"/>'
+      ? '<ellipse cx="480" cy="250" rx="66" ry="86" fill="rgba(180,220,255,.34)" stroke="#c9d6e8" stroke-width="4"/><ellipse cx="462" cy="222" rx="20" ry="30" fill="rgba(255,255,255,.5)"/><g class="lens-glint"><path d="M512 196 L516 208 L528 212 L516 216 L512 228 L508 216 L496 212 L508 208 Z" fill="#ffffff"/></g>'
       : '<ellipse cx="480" cy="250" rx="66" ry="86" fill="none" stroke="#8a7a45" stroke-width="4" stroke-dasharray="10 8"/><text x="480" y="256" text-anchor="middle" fill="#ffb84d" font-size="15">透镜座空着</text>';
     var flame = state.lampLit
-      ? '<circle cx="480" cy="330" r="90" fill="rgba(255,200,100,.30)"/><ellipse cx="480" cy="330" rx="16" ry="26" fill="#ffd27a"/><ellipse cx="480" cy="330" rx="8" ry="14" fill="#fff3c9"/>'
+      ? '<circle cx="480" cy="330" r="90" fill="rgba(255,200,100,.30)"/><g class="flame-flicker"><ellipse cx="480" cy="330" rx="16" ry="26" fill="#ffd27a"/><ellipse cx="480" cy="330" rx="8" ry="14" fill="#fff3c9"/></g>'
       : '<ellipse cx="480" cy="330" rx="10" ry="16" fill="#3a3f5e"/>';
     var beams = state.lampLit
       ? '<polygon points="480,250 960,120 960,380" fill="rgba(255,225,150,.20)"/><polygon points="480,250 0,140 0,360" fill="rgba(255,225,150,.12)"/>'
@@ -227,11 +234,22 @@
     return D.SCENES[st.sceneIndex];
   }
 
+  var lastSceneId = null;
+  var pendingLineFade = false;
   function renderScene() {
     var st = S.state;
     var def = sceneDef();
     var painter = PAINTERS[def.art];
     $('sceneArt').innerHTML = painter(st);
+    if (def.id !== lastSceneId) {
+      /* 第 6 轮：场景切换淡入，开场白跟着淡入 */
+      lastSceneId = def.id;
+      var art = $('sceneArt');
+      art.classList.remove('scene-fade');
+      void art.offsetWidth;
+      art.classList.add('scene-fade');
+      pendingLineFade = true;
+    }
     $('sceneName').textContent = def.name;
     $('goalTask').textContent = st.won ? '灯塔亮了，船安全了' : def.task;
     var keeperBtn = $('keeperBtn');
@@ -336,9 +354,26 @@
       : '点一件物品选中它，再点场景里的东西使用；点两件物品可以试着组合。';
   }
 
+  var typeTimer = null;
   function say(speaker, line) {
     $('speaker').textContent = speaker;
-    $('dialogueLine').textContent = line;
+    var dl = $('dialogueLine');
+    if (pendingLineFade) {
+      pendingLineFade = false;
+      dl.classList.remove('line-fade');
+      void dl.offsetWidth;
+      dl.classList.add('line-fade');
+    }
+    /* 第 7 轮：台词打字机逐字出现，新台词打断旧的 */
+    if (typeTimer) { clearInterval(typeTimer); typeTimer = null; }
+    var full = String(line);
+    var i = 0;
+    dl.textContent = '';
+    typeTimer = setInterval(function () {
+      i += 2;
+      dl.textContent = full.slice(0, i);
+      if (i >= full.length) { clearInterval(typeTimer); typeTimer = null; }
+    }, 16);
   }
 
   /* ---- 密码锁 ---- */
@@ -347,6 +382,7 @@
     keypadEntry = '';
     updateKeypad();
     $('keypadMsg').textContent = '';
+    $('keypadTip').hidden = true;
     $('keypad').hidden = false;
     var first = document.querySelector('#keypadKeys button');
     if (first) first.focus();
@@ -368,6 +404,7 @@
     disp.classList.remove('err'); void disp.offsetWidth; disp.classList.add('err');
     setTimeout(function () { disp.classList.remove('err'); }, 450);
     $('keypadMsg').textContent = '咔哒……不对。日记里写着灯塔建成的年份，再翻翻。';
+    $('keypadTip').hidden = false;
     keypadEntry = '';
     updateKeypad();
     return false;

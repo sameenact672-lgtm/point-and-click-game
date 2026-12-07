@@ -77,10 +77,15 @@ button:focus-visible { outline: 3px solid #ffd27a; outline-offset: 2px; }
 .hotspot:hover, .hotspot:focus-visible { background: rgba(255, 184, 77, .34); transform: translate(-50%, -50%) scale(1.12); }
 .hotspot .hs-icon { font-size: 26px; line-height: 1; display: block; }
 .hotspot .hs-tag {
-  position: absolute; left: 50%; top: 108%; transform: translateX(-50%);
+  position: absolute; left: 50%; top: 108%; transform: translateX(-50%) translateY(5px);
   background: rgba(7, 11, 26, .85); border: 1px solid rgba(255, 210, 122, .5);
   color: #ffe9bd; font-size: 12px; white-space: nowrap;
   border-radius: 6px; padding: 2px 7px;
+  opacity: 0; pointer-events: none;
+  transition: opacity .18s ease, transform .18s ease;
+}
+.hotspot:hover .hs-tag, .hotspot:focus-visible .hs-tag {
+  opacity: 1; transform: translateX(-50%) translateY(0);
 }
 .hotspot.used { opacity: .45; animation: none; border-style: solid; filter: drop-shadow(0 0 3px rgba(255, 200, 100, .35)); }
 .hotspot.bump { animation: hotspotBump .45s ease; }
@@ -217,7 +222,8 @@ button:focus-visible { outline: 3px solid #ffd27a; outline-offset: 2px; }
 }
 .win-title { font-size: 34px; font-weight: 700; color: #ffd27a; margin: 0 0 10px; letter-spacing: 3px; }
 .win-text { font-size: 16px; line-height: 1.8; margin: 0 0 12px; }
-.win-stats { font-size: 14px; color: #b9c0dd; margin: 0 0 16px; }
+.win-stats { font-size: 14px; color: #b9c0dd; margin: 0 0 10px; }
+.win-epilogue { font-size: 13px; color: #8f97b8; line-height: 1.7; margin: 0 0 16px; }
 .win-card button, #playAgainBtn {
   background: #ffb84d; color: #241a05; border: none; border-radius: 9px;
   padding: 10px 22px; font-size: 16px; font-weight: 700;
@@ -225,3 +231,41 @@ button:focus-visible { outline: 3px solid #ffd27a; outline-offset: 2px; }
 .win-card button:hover { background: #ffd27a; }
 
 .foot { text-align: center; color: #7d86ab; font-size: 12px; margin: 12px 0 0; }
+
+/* 第 6 轮：场景切换淡入淡出、开场白淡入、守夜人提示闪烁 */
+#stage { transition: opacity .18s ease; }
+#stage.scene-leaving { opacity: 0; }
+#sceneArt.scene-fade { animation: sceneFadeIn .45s ease; }
+@keyframes sceneFadeIn { from { opacity: 0; } to { opacity: 1; } }
+#dialogueLine.line-fade { animation: lineFadeIn .55s ease; }
+@keyframes lineFadeIn { from { opacity: 0; } to { opacity: 1; } }
+.keeper.hint-flash { animation: keeperFlash .55s ease-in-out 4; }
+/* 第 7 轮：船影浮动、月光反光带、火苗摇曳、透镜反光 */
+.ship-bob { animation: shipBob 5s ease-in-out infinite; }
+@keyframes shipBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+.moon-shimmer { animation: moonShimmer 4s ease-in-out infinite; }
+@keyframes moonShimmer { 0%, 100% { opacity: .3; } 50% { opacity: .6; } }
+.flame-flicker { transform-box: fill-box; transform-origin: 50% 100%; animation: flameFlicker 1.6s ease-in-out infinite; }
+@keyframes flameFlicker { 0%, 100% { transform: scale(1, 1); } 30% { transform: scale(1.05, 1.1); } 60% { transform: scale(.96, .94); } }
+.lens-glint { transform-box: fill-box; transform-origin: center; animation: lensGlint 3.2s ease-in-out infinite; }
+@keyframes lensGlint { 0%, 100% { opacity: .35; } 50% { opacity: 1; } }
+@keyframes keeperFlash {
+  0%, 100% { filter: drop-shadow(0 0 0 rgba(255, 210, 122, 0)); }
+  50% { filter: drop-shadow(0 0 14px rgba(255, 210, 122, .95)); }
+}
+
+/* 密码错后的常驻小提示行 */
+.keypad-tip { font-size: 12px; color: #ffd27a; margin: 2px 0 4px; }
+.keypad-tip[hidden] { display: none; }
+
+/* 矮屏适配：1280×800 一屏装下整局，物品栏不被底边裁掉 */
+@media (max-height: 900px) {
+  .game { max-width: 860px; padding: 8px 16px 10px; }
+  .topbar { padding: 8px 12px; margin-bottom: 8px; }
+  .brand { font-size: 20px; }
+  .dialogue { margin-top: 8px; padding: 8px 14px; min-height: 48px; }
+  .inventory { margin-top: 8px; padding: 8px 12px; min-height: 62px; }
+  .inv-slot { width: 50px; height: 50px; }
+  .inv-slot .inv-icon { font-size: 20px; }
+  .foot { margin-top: 8px; }
+}
