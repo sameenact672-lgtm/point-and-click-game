@@ -1,0 +1,227 @@
+/* 午夜灯塔：全部样式。场景美术用 CSS 渐变 + 内联 SVG 绘制，不加载任何外部资源。 */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: #070b1a;
+  color: #e8e4d8;
+  font-family: "Songti SC", "Noto Serif CJK SC", Georgia, serif;
+  min-height: 100vh;
+}
+button { font-family: inherit; cursor: pointer; }
+button:focus-visible { outline: 3px solid #ffd27a; outline-offset: 2px; }
+
+.game { max-width: 980px; margin: 0 auto; padding: 14px 16px 24px; }
+
+/* 顶栏：目标常驻 */
+.topbar {
+  display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+  background: #101736; border: 1px solid #2a3358; border-radius: 12px;
+  padding: 10px 14px; margin-bottom: 12px;
+}
+.brand { font-size: 22px; font-weight: 700; color: #ffd27a; letter-spacing: 2px; white-space: nowrap; }
+.goal { flex: 1; min-width: 240px; }
+.goal-label {
+  display: inline-block; background: #ffb84d; color: #241a05; font-size: 12px;
+  font-weight: 700; border-radius: 4px; padding: 1px 6px; margin-right: 6px;
+}
+.goal-text { font-weight: 700; }
+.goal-task { display: block; font-size: 13px; color: #b9c0dd; margin-top: 2px; }
+.clock { text-align: right; white-space: nowrap; }
+.clock #clockTime { font-size: 20px; font-weight: 700; color: #9fd0ff; }
+.clock-sub { display: block; font-size: 12px; color: #b9c0dd; }
+.top-actions { display: flex; gap: 8px; }
+.top-actions button {
+  background: #1b2347; color: #e8e4d8; border: 1px solid #3a4670;
+  border-radius: 8px; padding: 6px 10px; font-size: 13px;
+}
+.top-actions button:hover { background: #28315c; }
+
+/* 场景舞台 */
+.stage {
+  position: relative; width: 100%; aspect-ratio: 16 / 10;
+  border-radius: 14px; overflow: hidden;
+  border: 1px solid #2a3358;
+  background: linear-gradient(#0b1030 0%, #101a3e 55%, #0a1226 100%);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, .55);
+}
+.scene-art, .scene-art svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.scene-name {
+  position: absolute; left: 14px; top: 12px; z-index: 5;
+  background: rgba(7, 11, 26, .72); border: 1px solid rgba(255, 210, 122, .45);
+  color: #ffe1a1; border-radius: 8px; padding: 4px 10px; font-size: 14px;
+}
+.scene-dots { position: absolute; right: 14px; top: 14px; z-index: 5; display: flex; gap: 6px; }
+.scene-dots i {
+  width: 10px; height: 10px; border-radius: 50%;
+  background: rgba(232, 228, 216, .3); border: 1px solid rgba(232, 228, 216, .6);
+}
+.scene-dots i.done { background: #ffb84d; border-color: #ffd27a; }
+.scene-dots i.now { background: #fff; box-shadow: 0 0 8px #fff; }
+
+/* 热点：看得见、点得到 */
+.hotspots { position: absolute; inset: 0; z-index: 4; }
+.hotspot {
+  position: absolute; transform: translate(-50%, -50%);
+  width: 66px; height: 66px; border-radius: 50%;
+  cursor: pointer;
+  background: rgba(255, 184, 77, .14);
+  border: 2px dashed rgba(255, 205, 110, .85);
+  outline: 2px solid rgba(255, 220, 140, .55);
+  outline-offset: 3px;
+  filter: drop-shadow(0 0 7px rgba(255, 200, 100, .8));
+  color: #ffe1a1; padding: 0;
+  animation: hotspotPulse 2.2s ease-in-out infinite;
+}
+.hotspot.hs-big { width: 80px; height: 80px; }
+.hotspot.hs-big .hs-icon { font-size: 34px; }
+.hotspot:hover, .hotspot:focus-visible { background: rgba(255, 184, 77, .34); transform: translate(-50%, -50%) scale(1.12); }
+.hotspot .hs-icon { font-size: 26px; line-height: 1; display: block; }
+.hotspot .hs-tag {
+  position: absolute; left: 50%; top: 108%; transform: translateX(-50%);
+  background: rgba(7, 11, 26, .85); border: 1px solid rgba(255, 210, 122, .5);
+  color: #ffe9bd; font-size: 12px; white-space: nowrap;
+  border-radius: 6px; padding: 2px 7px;
+}
+.hotspot.used { opacity: .45; animation: none; border-style: solid; filter: drop-shadow(0 0 3px rgba(255, 200, 100, .35)); }
+.hotspot.bump { animation: hotspotBump .45s ease; }
+@keyframes hotspotPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 190, 90, .45); }
+  50% { box-shadow: 0 0 0 12px rgba(255, 190, 90, 0); }
+}
+@keyframes hotspotBump {
+  0% { transform: translate(-50%, -50%) scale(1); }
+  40% { transform: translate(-50%, -50%) scale(1.25); }
+  100% { transform: translate(-50%, -50%) scale(1); }
+}
+
+/* 发电机齿轮：送电后缓慢转动（转速 9 秒一圈，标记点看得出在转） */
+.gear-spin { transform-box: fill-box; transform-origin: center; animation: gearSpin 9s linear infinite; }
+@keyframes gearSpin { to { transform: rotate(360deg); } }
+
+/* 守夜人角色 */
+.keeper {
+  position: absolute; z-index: 3; left: 47%; top: 58%;
+  transform: translate(-50%, -50%);
+  background: none; border: none; padding: 0; width: 92px;
+}
+.keeper-art { display: block; width: 92px; height: 132px; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .5)); }
+.keeper:hover .keeper-art, .keeper:focus-visible .keeper-art { filter: drop-shadow(0 0 14px rgba(255, 210, 122, .9)); }
+.keeper-tag {
+  display: inline-block; margin-top: 2px; font-size: 12px; color: #ffe9bd;
+  background: rgba(7, 11, 26, .8); border: 1px solid rgba(255, 210, 122, .5);
+  border-radius: 6px; padding: 2px 7px;
+}
+
+/* 场景导航 */
+.nav { position: absolute; left: 0; right: 0; bottom: 12px; z-index: 6; display: flex; justify-content: space-between; padding: 0 14px; pointer-events: none; }
+.nav-btn {
+  pointer-events: auto;
+  background: rgba(16, 23, 54, .92); color: #ffe1a1;
+  border: 1px solid #ffb84d; border-radius: 9px; padding: 8px 14px; font-size: 14px;
+}
+.nav-btn:hover { background: #28315c; }
+.nav-btn[hidden] { display: none; }
+.nav-next { animation: hotspotPulse 2.2s ease-in-out infinite; }
+
+/* 对话行 */
+.dialogue {
+  display: flex; gap: 10px; align-items: baseline;
+  background: #131a38; border: 1px solid #2a3358; border-radius: 12px;
+  margin-top: 12px; padding: 12px 16px; min-height: 58px;
+}
+.speaker {
+  flex: none; color: #ffd27a; font-weight: 700; font-size: 14px;
+  border: 1px solid #6b5a2e; border-radius: 6px; padding: 2px 8px;
+}
+.line { font-size: 16px; line-height: 1.6; }
+
+/* 物品栏 */
+.inventory {
+  display: flex; gap: 12px; align-items: center;
+  background: #101736; border: 1px solid #2a3358; border-radius: 12px;
+  margin-top: 12px; padding: 10px 14px; min-height: 74px;
+}
+.inv-label { flex: none; font-weight: 700; color: #ffd27a; font-size: 14px; }
+.inv-slots { display: flex; gap: 8px; flex: 1; flex-wrap: wrap; }
+.inv-slot {
+  width: 58px; height: 58px; border-radius: 10px;
+  border: 1px dashed #3a4670; background: #0b1030;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  color: #e8e4d8; padding: 2px;
+}
+.inv-slot.filled { border-style: solid; border-color: #8a7a45; background: #1b2347; }
+.inv-slot .inv-icon { font-size: 24px; line-height: 1; }
+.inv-slot .inv-name { font-size: 11px; margin-top: 2px; text-align: center; line-height: 1.2; }
+.inv-slot.selected { outline: 3px solid #ffd27a; background: #3a2f14; }
+.inv-slot:hover.filled { background: #28315c; }
+.inv-hint { flex: none; max-width: 250px; font-size: 12px; color: #b9c0dd; line-height: 1.5; }
+
+/* 密码锁 */
+.keypad {
+  position: absolute; inset: 0; z-index: 8;
+  background: rgba(4, 6, 18, .78);
+  display: flex; align-items: center; justify-content: center;
+}
+.keypad[hidden] { display: none; }
+.keypad-box {
+  background: #131a38; border: 1px solid #ffb84d; border-radius: 14px;
+  padding: 18px 22px; width: 320px; text-align: center;
+}
+.keypad-title { font-size: 18px; font-weight: 700; color: #ffd27a; margin: 0 0 4px; }
+.keypad-hint { font-size: 13px; color: #b9c0dd; margin: 0 0 10px; }
+.keypad-display { font-size: 26px; letter-spacing: 12px; color: #fff; margin: 6px 0 10px; }
+.keypad-display.shake { animation: shake .4s ease; }
+.keypad-display.err { color: #ff7a6b; text-shadow: 0 0 14px rgba(255, 90, 70, .9); }
+@keyframes shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-7px); } 75% { transform: translateX(7px); } }
+.keypad-keys { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.keypad-keys button {
+  background: #1b2347; color: #fff; border: 1px solid #3a4670;
+  border-radius: 9px; padding: 10px 0; font-size: 17px;
+}
+.keypad-keys button:hover { background: #28315c; }
+.keypad-msg { min-height: 20px; font-size: 13px; color: #ffb0a0; margin: 8px 0 4px; }
+.keypad-actions { display: flex; gap: 8px; justify-content: center; }
+.keypad-actions button {
+  background: #1b2347; color: #e8e4d8; border: 1px solid #3a4670;
+  border-radius: 8px; padding: 7px 12px; font-size: 13px;
+}
+.keypad-actions #keypadOk { background: #8a6420; border-color: #ffb84d; color: #fff; }
+
+/* 通关画面 */
+.win {
+  position: absolute; inset: 0; z-index: 9;
+  background: linear-gradient(#1a1440 0%, #3a2a10 58%, #7a5a1e 100%);
+  display: flex; align-items: center; justify-content: center; overflow: hidden;
+}
+.win[hidden] { display: none; }
+.win-beam {
+  position: absolute; left: 50%; top: 18%; width: 900px; height: 200px;
+  transform-origin: left center;
+  background: linear-gradient(90deg, rgba(255, 225, 150, .95), rgba(255, 225, 150, 0));
+  clip-path: polygon(0 42%, 100% 0, 100% 100%);
+  animation: beamSweep 7s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+.win-sea {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  width: 100%; height: 42%; z-index: 1; pointer-events: none;
+}
+.win-stars { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+.win-stars .tw { animation: starTwinkle 3s ease-in-out infinite; }
+@keyframes starTwinkle { 0%, 100% { opacity: .35; } 50% { opacity: 1; } }
+@keyframes beamSweep { from { transform: rotate(-16deg); } to { transform: rotate(14deg); } }
+.win-card {
+  position: relative; text-align: center; z-index: 2;
+  background: rgba(7, 11, 26, .82); border: 1px solid #ffd27a;
+  border-radius: 16px; padding: 26px 34px; max-width: 520px;
+}
+.win-title { font-size: 34px; font-weight: 700; color: #ffd27a; margin: 0 0 10px; letter-spacing: 3px; }
+.win-text { font-size: 16px; line-height: 1.8; margin: 0 0 12px; }
+.win-stats { font-size: 14px; color: #b9c0dd; margin: 0 0 16px; }
+.win-card button, #playAgainBtn {
+  background: #ffb84d; color: #241a05; border: none; border-radius: 9px;
+  padding: 10px 22px; font-size: 16px; font-weight: 700;
+}
+.win-card button:hover { background: #ffd27a; }
+
+.foot { text-align: center; color: #7d86ab; font-size: 12px; margin: 12px 0 0; }

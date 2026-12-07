@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>午夜灯塔 · 天亮前点亮它</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="game" id="game">
+  <header class="topbar">
+    <div class="brand">午夜灯塔</div>
+    <div class="goal" id="goalBar" role="status">
+      <span class="goal-label">目标</span>
+      <span class="goal-text">天亮前点亮灯塔，让船安全进港</span>
+      <span class="goal-task" id="goalTask">先看看码头上都有什么</span>
+    </div>
+    <div class="clock" id="clockBar" title="游戏内时间">
+      <span id="clockTime">00:00</span>
+      <span class="clock-sub" id="clockLeft">距天亮 5:00</span>
+    </div>
+    <div class="top-actions">
+      <button type="button" id="soundBtn" aria-pressed="true" title="音效开关">音效：开</button>
+      <button type="button" id="restartBtn" title="重新开始一局">重新开始</button>
+    </div>
+  </header>
+
+  <main class="stage" id="stage" aria-label="游戏场景">
+    <div class="scene-art" id="sceneArt"></div>
+    <div class="hotspots" id="hotspots"></div>
+    <button type="button" class="keeper" id="keeperBtn" title="守夜人（点我问问）">
+      <span class="keeper-art" id="keeperArt" aria-hidden="true"></span>
+      <span class="keeper-tag">守夜人</span>
+    </button>
+    <div class="scene-name" id="sceneName"></div>
+    <div class="nav">
+      <button type="button" class="nav-btn" id="backBtn">← 返回</button>
+      <button type="button" class="nav-btn nav-next" id="nextBtn">进入 →</button>
+    </div>
+    <div class="scene-dots" id="sceneDots" aria-label="场景进度"></div>
+
+    <div class="keypad" id="keypad" hidden>
+      <div class="keypad-box" role="dialog" aria-label="抽屉密码锁">
+        <p class="keypad-title">抽屉密码锁</p>
+        <p class="keypad-hint">四位数。提示：日记里写着灯塔建成的年份。</p>
+        <p class="keypad-display" id="keypadDisplay">_ _ _ _</p>
+        <div class="keypad-keys" id="keypadKeys"></div>
+        <p class="keypad-msg" id="keypadMsg"></p>
+        <div class="keypad-actions">
+          <button type="button" id="keypadClear">清除</button>
+          <button type="button" id="keypadOk">开锁</button>
+          <button type="button" id="keypadClose">走开</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="win" id="winOverlay" hidden>
+      <svg class="win-stars" viewBox="0 0 960 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <g fill="#ffe9bd">
+          <circle class="tw" cx="80" cy="60" r="2" opacity=".9"/><circle cx="200" cy="120" r="1.6" opacity=".7"/>
+          <circle class="tw" cx="320" cy="50" r="2.2" opacity=".9"/><circle cx="450" cy="90" r="1.5" opacity=".6"/>
+          <circle cx="580" cy="40" r="2" opacity=".8"/><circle class="tw" cx="700" cy="110" r="1.6" opacity=".7"/>
+          <circle cx="830" cy="60" r="2.2" opacity=".9"/><circle cx="920" cy="130" r="1.5" opacity=".6"/>
+          <circle cx="120" cy="200" r="1.8" opacity=".7"/><circle class="tw" cx="380" cy="180" r="1.5" opacity=".6"/>
+          <circle cx="660" cy="190" r="2" opacity=".8"/><circle cx="900" cy="220" r="1.6" opacity=".7"/>
+          <circle cx="260" cy="260" r="1.4" opacity=".5"/><circle class="tw" cx="540" cy="240" r="1.8" opacity=".7"/>
+          <circle cx="760" cy="280" r="1.5" opacity=".6"/>
+        </g>
+        <g fill="#fff" opacity=".55">
+          <circle cx="480" cy="150" r="1.2"/><circle cx="520" cy="170" r="1"/><circle cx="430" cy="190" r="1.2"/>
+          <circle cx="600" cy="150" r="1"/><circle cx="350" cy="140" r="1"/>
+        </g>
+      </svg>
+      <div class="win-beam" aria-hidden="true"></div>
+      <svg class="win-sea" viewBox="0 0 960 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <rect y="120" width="960" height="100" fill="#0d1020"/>
+        <path d="M0 140 Q80 132 160 140 T320 140 T480 140 T640 140 T800 140 T960 140 L960 220 L0 220 Z" fill="#131a38"/>
+        <g fill="#05070f"><path d="M300 150 L420 150 L405 172 L315 172 Z"/><rect x="352" y="118" width="6" height="34"/><path d="M358 120 L392 150 L358 150 Z"/><circle cx="355" cy="112" r="4" fill="#ffb84d"/></g>
+        <g fill="#05070f"><path d="M700 220 L712 60 L742 60 L754 220 Z"/><rect x="706" y="30" width="42" height="32" rx="4"/><circle cx="727" cy="46" r="9" fill="#ffd27a"/><path d="M700 30 L754 30 L744 14 L710 14 Z"/><rect x="722" y="0" width="10" height="14"/></g>
+        <g fill="#ffb84d" opacity=".5"><circle cx="180" cy="60" r="2"/><circle cx="520" cy="40" r="2"/><circle cx="860" cy="70" r="2"/></g>
+      </svg>
+      <div class="win-card" role="dialog" aria-label="通关">
+        <p class="win-title">灯塔亮了！</p>
+        <p class="win-text">光束划破夜空，海面上的船看见了回家的路。<br>天亮之前，你守住了这座灯塔。</p>
+        <p class="win-stats" id="winStats"></p>
+        <button type="button" id="playAgainBtn">再守一夜</button>
+      </div>
+    </div>
+  </main>
+
+  <section class="dialogue" aria-live="polite">
+    <span class="speaker" id="speaker">守夜人</span>
+    <span class="line" id="dialogueLine">午夜了，灯塔熄了。船还在海上等光——天亮前，我得把它点亮。</span>
+  </section>
+
+  <section class="inventory" aria-label="物品栏">
+    <span class="inv-label">物品栏</span>
+    <div class="inv-slots" id="invSlots"></div>
+    <span class="inv-hint" id="invHint">点一件物品选中它，再点场景里的东西使用；点两件物品可以试着组合。</span>
+  </section>
+
+  <p class="foot">纯鼠标点击可玩，键盘 Tab / 回车同样能操作。离线单机，无需联网。</p>
+</div>
+<script src="src/data.js"></script>
+<script src="src/state.js"></script>
+<script src="src/render.js"></script>
+<script src="src/input.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>
