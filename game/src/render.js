@@ -369,12 +369,12 @@
     var full = String(line);
     var i = 0;
     dl.textContent = '';
-    /* 第 8 轮：放慢到每字约 30ms，一句开场白约 1 秒出完 */
+    /* 第 8 轮（新清单）：放慢到每字约 40ms */
     typeTimer = setInterval(function () {
       i += 1;
       dl.textContent = full.slice(0, i);
       if (i >= full.length) { clearInterval(typeTimer); typeTimer = null; }
-    }, 30);
+    }, 40);
   }
 
   /* ---- 密码锁 ---- */
@@ -412,14 +412,28 @@
   }
 
   /* ---- 通关画面 ---- */
+  var winTimers = [];
   function showWin() {
     var st = S.state;
     $('winStats').textContent = '通关时间 ' + S.clockText() + '（天亮前） · 点击 ' + st.clicks + ' 次 · 四个场景全部走完';
-    $('winOverlay').hidden = false;
-    var btn = $('playAgainBtn');
-    if (btn) btn.focus();
+    var ov = $('winOverlay');
+    ov.hidden = false;
+    /* 第 8 轮（新清单）：先演 3 拍约 6 秒（光束扫 2 次、船靠岸、天亮时钟跳 05:00），再出卡 */
+    ov.classList.add('performing');
+    winTimers.push(setTimeout(function () { $('clockTime').textContent = '05:00'; }, 5000));
+    winTimers.push(setTimeout(function () {
+      ov.classList.remove('performing');
+      var btn = $('playAgainBtn');
+      if (btn) btn.focus();
+    }, 6000));
   }
-  function hideWin() { $('winOverlay').hidden = true; }
+  function hideWin() {
+    winTimers.forEach(function (t) { clearTimeout(t); });
+    winTimers = [];
+    var ov = $('winOverlay');
+    ov.hidden = true;
+    ov.classList.remove('performing');
+  }
 
   function renderAll() {
     renderScene();

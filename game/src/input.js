@@ -354,41 +354,56 @@
         lastProgressAt = Date.now();
         return;
       }
-      if (Date.now() - lastProgressAt >= 30000) {
+      /* 第 8 轮（新清单）：90 秒无进展只闪守夜人按钮，不自动出文字 */
+      if (Date.now() - lastProgressAt >= 90000) {
         lastProgressAt = Date.now();
         var kb = document.getElementById('keeperBtn');
         kb.classList.add('hint-flash');
         setTimeout(function () { kb.classList.remove('hint-flash'); }, 2600);
-        R.say('守夜人', D.keeperHint(st));
-        blip('click');
       }
     }, 1000);
   }
 
-  var hintSig = '';
-  var hintStreak = 0;
+  function hideMoreHint() {
+    var mb = document.getElementById('moreHintBtn');
+    if (mb) mb.hidden = true;
+  }
   function bindEvents() {
     startIdleWatcher();
+    document.getElementById('startBtn').addEventListener('click', function () {
+      var so = document.getElementById('startOverlay');
+      if (so) {
+        so.classList.add('leaving');
+        setTimeout(function () { so.hidden = true; }, 650);
+      }
+      R.say('守夜人', D.SCENES[0].intro);
+      blip('click');
+    });
     document.getElementById('hotspots').addEventListener('click', function (e) {
       var t = e.target.closest('.hotspot');
       if (!t) return;
+      hideMoreHint();
       var hot = findHotspot(t.dataset.hotspot);
       if (hot) actHotspot(hot, t);
     });
     document.getElementById('invSlots').addEventListener('click', function (e) {
       var t = e.target.closest('.inv-slot.filled');
       if (!t) return;
+      hideMoreHint();
       clickItem(t.dataset.item);
     });
     document.getElementById('keeperBtn').addEventListener('click', function () {
       var st = S.state;
       /* 第 6 轮口径：点守夜人问提示不计点击数 */
-      /* 第 8 轮：同一进度下第二次问，换更具体的一句；进度一变就从第一句重来 */
-      var sig = progressSig();
-      if (sig !== hintSig) { hintSig = sig; hintStreak = 0; }
-      hintStreak += 1;
-      var line = (hintStreak >= 2 && D.keeperHint2) ? D.keeperHint2(st) : D.keeperHint(st);
-      R.say('守夜人', line);
+      /* 第 8 轮（新清单）：分级提示——第一次给方向，并亮出「再具体一点」；点了才给具体做法 */
+      R.say('守夜人', D.keeperHint(st));
+      var mb = document.getElementById('moreHintBtn');
+      if (mb) mb.hidden = false;
+      blip('click');
+    });
+    document.getElementById('moreHintBtn').addEventListener('click', function () {
+      R.say('守夜人', D.keeperHint2(S.state));
+      this.hidden = true;
       blip('click');
     });
     document.getElementById('backBtn').addEventListener('click', function () {

@@ -55,6 +55,16 @@
       </div>
     </div>
 
+    <div class="start-overlay" id="startOverlay">
+      <div class="start-beam" aria-hidden="true"></div>
+      <div class="start-inner">
+        <h1 class="start-title">午夜灯塔</h1>
+        <p class="start-sub">天亮前点亮它</p>
+        <p class="start-line">船在雾里等光。</p>
+        <button type="button" id="startBtn">开始守夜</button>
+      </div>
+    </div>
+
     <div class="win" id="winOverlay" hidden>
       <svg class="win-stars" viewBox="0 0 960 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
         <g fill="#ffe9bd">
@@ -73,10 +83,11 @@
         </g>
       </svg>
       <div class="win-beam" aria-hidden="true"></div>
+      <div class="win-dawn" aria-hidden="true"></div>
       <svg class="win-sea" viewBox="0 0 960 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
         <rect y="120" width="960" height="100" fill="#0d1020"/>
         <path d="M0 140 Q80 132 160 140 T320 140 T480 140 T640 140 T800 140 T960 140 L960 220 L0 220 Z" fill="#131a38"/>
-        <g fill="#05070f"><path d="M300 150 L420 150 L405 172 L315 172 Z"/><rect x="352" y="118" width="6" height="34"/><path d="M358 120 L392 150 L358 150 Z"/><circle cx="355" cy="112" r="4" fill="#ffb84d"/></g>
+        <g class="win-ship" fill="#05070f"><path d="M300 150 L420 150 L405 172 L315 172 Z"/><rect x="352" y="118" width="6" height="34"/><path d="M358 120 L392 150 L358 150 Z"/><circle cx="355" cy="112" r="4" fill="#ffb84d"/></g>
         <g fill="#05070f"><path d="M700 220 L712 60 L742 60 L754 220 Z"/><rect x="706" y="30" width="42" height="32" rx="4"/><circle cx="727" cy="46" r="9" fill="#ffd27a"/><path d="M700 30 L754 30 L744 14 L710 14 Z"/><rect x="722" y="0" width="10" height="14"/></g>
         <g fill="#ffb84d" opacity=".5"><circle cx="180" cy="60" r="2"/><circle cx="520" cy="40" r="2"/><circle cx="860" cy="70" r="2"/></g>
       </svg>
@@ -93,6 +104,7 @@
   <section class="dialogue" aria-live="polite">
     <span class="speaker" id="speaker">守夜人</span>
     <span class="line" id="dialogueLine">午夜了，灯塔熄了。船还在海上等光——天亮前，我得把它点亮。</span>
+    <button type="button" class="more-hint" id="moreHintBtn" hidden>再具体一点</button>
   </section>
 
   <section class="inventory" aria-label="物品栏">

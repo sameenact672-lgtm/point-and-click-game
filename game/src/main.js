@@ -75,13 +75,19 @@
   function init() {
     I.bindEvents();
     R.renderAll();
-    R.say('守夜人', D.SCENES[0].intro);
     var params = new URLSearchParams(window.location.search);
     var shot = params.get('shot');
     if (shot) {
+      R.say('守夜人', D.SCENES[0].intro);
+      /* 截图态里只有封面留着开场卡，其余先撤卡再自动玩 */
+      if (shot !== 'cover') {
+        var so = document.getElementById('startOverlay');
+        if (so) so.hidden = true;
+      }
       /* 给首屏一次渲染机会，再按剧本自动玩 */
       setTimeout(function () { driveShot(shot); }, 300);
     }
+    /* 无 shot：开场卡盖着第一屏，点「开始守夜」后才说开场白 */
   }
 
   if (document.readyState === 'loading') {

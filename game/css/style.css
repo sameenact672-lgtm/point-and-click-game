@@ -252,6 +252,30 @@ button:focus-visible { outline: 3px solid #ffd27a; outline-offset: 2px; }
 /* 第 8 轮：点亮后光束以灯为心轻微左右扫动 */
 .beam-sweep { transform-box: fill-box; transform-origin: center; animation: beamSweep 7s ease-in-out infinite; }
 @keyframes beamSweep { 0%, 100% { transform: rotate(-2.5deg); } 50% { transform: rotate(2.5deg); } }
+/* 第 8 轮（新清单）：全屏开场卡 */
+.start-overlay { position: absolute; inset: 0; z-index: 10; display: flex; align-items: center; justify-content: center; overflow: hidden; background: radial-gradient(ellipse 90% 60% at 50% 108%, #1d2f5e 0%, transparent 60%), linear-gradient(#070d24 0%, #0d1838 55%, #12264a 100%); transition: opacity .6s ease; }
+.start-overlay[hidden] { display: none; }
+.start-overlay.leaving { opacity: 0; pointer-events: none; }
+.start-beam { position: absolute; left: 50%; top: 16%; width: 820px; height: 170px; transform-origin: left center; background: linear-gradient(90deg, rgba(255, 225, 150, .28), rgba(255, 225, 150, 0)); clip-path: polygon(0 42%, 100% 0, 100% 100%); animation: beamSweep 8s ease-in-out infinite alternate; pointer-events: none; }
+.start-inner { position: relative; text-align: center; padding: 24px; }
+.start-title { margin: 0; font-size: 64px; letter-spacing: .14em; color: #f4ead0; text-shadow: 0 0 34px rgba(255, 210, 122, .45); font-weight: 700; }
+.start-sub { margin: 14px 0 0; font-size: 22px; letter-spacing: .3em; color: #ffd27a; }
+.start-line { margin: 12px 0 0; font-size: 16px; color: #aebadd; }
+#startBtn { margin-top: 30px; padding: 12px 42px; font-size: 18px; letter-spacing: .2em; color: #0d1330; background: linear-gradient(#ffd27a, #ffb84d); border: none; border-radius: 999px; cursor: pointer; box-shadow: 0 6px 24px rgba(255, 184, 77, .35); }
+#startBtn:hover { filter: brightness(1.07); }
+/* 第 8 轮（新清单）：结尾 3 拍演出，演完再出卡 */
+.win-dawn { position: absolute; inset: 0; background: linear-gradient(rgba(255, 214, 150, .55), rgba(255, 190, 120, .12) 60%, transparent); opacity: 0; pointer-events: none; }
+.win.performing .win-dawn { animation: winDawn 6s linear forwards; }
+@keyframes winDawn { 0%, 62% { opacity: 0; } 100% { opacity: .5; } }
+.win.performing .win-beam { animation: winBeamPerf 1.5s ease-in-out 2; }
+@keyframes winBeamPerf { 0%, 100% { transform: rotate(-13deg); } 50% { transform: rotate(9deg); } }
+.win.performing .win-ship { animation: winShip 5.5s ease forwards; }
+@keyframes winShip { 0% { transform: translateX(-80px); } 70%, 100% { transform: translateX(150px); } }
+.win-card { transition: opacity .8s ease, transform .8s ease; }
+.win.performing .win-card { opacity: 0; transform: translateY(14px); pointer-events: none; }
+/* 第 8 轮（新清单）：提示第二级按钮 */
+.more-hint { margin-left: 10px; padding: 2px 12px; font-size: 13px; color: #ffd27a; background: rgba(255, 210, 122, .12); border: 1px solid rgba(255, 210, 122, .45); border-radius: 999px; cursor: pointer; white-space: nowrap; }
+.more-hint:hover { background: rgba(255, 210, 122, .22); }
 @keyframes keeperFlash {
   0%, 100% { filter: drop-shadow(0 0 0 rgba(255, 210, 122, 0)); }
   50% { filter: drop-shadow(0 0 14px rgba(255, 210, 122, .95)); }
