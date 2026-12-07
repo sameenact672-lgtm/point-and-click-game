@@ -26,7 +26,19 @@
   }
 
   /* ---- 四个场景的 SVG 背景 ---- */
-  function paintDock() {
+  function paintDock(state) {
+    var crate = state.crateOpened
+      ? '<g class="crate-open"><rect x="120" y="470" width="90" height="52" rx="4" fill="#4a3419" stroke="#2c1f0e" stroke-width="2"/>' +
+        '<rect x="127" y="477" width="76" height="18" fill="#17100a"/>' +
+        '<path d="M120 470 L94 440 L104 430 L130 462 Z" fill="#5e4423" stroke="#2c1f0e" stroke-width="2"/></g>'
+      : '<g><rect x="120" y="470" width="90" height="52" rx="4" fill="#4a3419" stroke="#2c1f0e" stroke-width="2"/>' +
+        '<line x1="120" y1="496" x2="210" y2="496" stroke="#2c1f0e" stroke-width="2"/></g>';
+    var gate = state.doorUnlocked
+      ? '<g class="door-open"><path d="M545 528 L650 528 L640 596 L556 596 Z" fill="#0a0f22"/>' +
+        '<path d="M545 528 L650 528 L646 556 L549 556 Z" fill="rgba(255,210,122,.20)"/>' +
+        '<path d="M650 528 L686 540 L678 600 L640 596 Z" fill="rgba(120,140,180,.30)" stroke="#6b7a9e" stroke-width="2"/></g>'
+      : '<g><path d="M545 528 L650 528 L640 596 L556 596 Z" fill="rgba(120,140,180,.16)" stroke="#6b7a9e" stroke-width="2"/>' +
+        '<g stroke="#6b7a9e" stroke-width="1.5"><line x1="570" y1="528" x2="576" y2="596"/><line x1="598" y1="528" x2="600" y2="596"/><line x1="624" y1="528" x2="622" y2="596"/><line x1="545" y1="550" x2="650" y2="550"/><line x1="548" y1="573" x2="646" y2="573"/></g></g>';
     return '<svg viewBox="0 0 960 600" preserveAspectRatio="xMidYMid slice">' +
       '<defs><linearGradient id="dkSky" x1="0" y1="0" x2="0" y2="1">' +
       '<stop offset="0" stop-color="#0a1030"/><stop offset=".6" stop-color="#16224e"/><stop offset="1" stop-color="#1d2f5e"/>' +
@@ -46,6 +58,8 @@
       '<path d="M0 520 Q70 510 140 520 T280 520 T420 520 T560 520 T700 520 T840 520 T960 520"/></g>' +
       '<g class="moon-shimmer" stroke="#c9d6e8" stroke-width="3" stroke-linecap="round" opacity=".5"><line x1="128" y1="404" x2="172" y2="404"/><line x1="118" y1="436" x2="182" y2="436"/><line x1="130" y1="468" x2="170" y2="468"/><line x1="122" y1="500" x2="178" y2="500"/></g>' +
       '<g class="ship-bob" opacity=".85"><path d="M90 372 L170 372 L158 384 L102 384 Z" fill="#0d1526"/><rect x="126" y="344" width="4" height="30" fill="#0d1526"/><path d="M130 346 L156 372 L130 372 Z" fill="#131f38"/><circle cx="128" cy="340" r="10" fill="rgba(255,184,77,.25)"/><circle cx="128" cy="340" r="3" fill="#ffb84d" opacity=".8"/></g>' +
+      '<g class="fog-drift"><ellipse cx="300" cy="428" rx="270" ry="24" fill="rgba(200,215,245,.10)"/><ellipse cx="330" cy="452" rx="200" ry="18" fill="rgba(200,215,245,.07)"/></g>' +
+      '<g class="fog-drift2"><ellipse cx="690" cy="468" rx="300" ry="28" fill="rgba(200,215,245,.08)"/></g>' +
       '<g><ellipse cx="685" cy="110" rx="95" ry="70" fill="rgba(190,205,255,.14)"/>' +
       '<rect x="610" y="150" width="150" height="16" rx="4" fill="#55639f"/>' +
       '<path d="M625 150 L635 470 L735 470 L745 150 Z" fill="#5a6aa8"/>' +
@@ -62,16 +76,14 @@
       '<g><rect x="0" y="520" width="960" height="80" fill="#241a10"/>' +
       '<g stroke="#3a2c17" stroke-width="2"><line x1="0" y1="545" x2="960" y2="545"/><line x1="0" y1="572" x2="960" y2="572"/>' +
       '<line x1="120" y1="520" x2="120" y2="600"/><line x1="300" y1="520" x2="300" y2="600"/><line x1="480" y1="520" x2="480" y2="600"/><line x1="660" y1="520" x2="660" y2="600"/><line x1="840" y1="520" x2="840" y2="600"/></g></g>' +
-      '<g><rect x="120" y="470" width="90" height="52" rx="4" fill="#4a3419" stroke="#2c1f0e" stroke-width="2"/>' +
-      '<line x1="120" y1="496" x2="210" y2="496" stroke="#2c1f0e" stroke-width="2"/></g>' +
+      crate +
       '<g><ellipse cx="345" cy="512" rx="26" ry="18" fill="#5e3d16"/><rect x="330" y="480" width="30" height="34" rx="6" fill="#7a5220" stroke="#3a2a10" stroke-width="2"/></g>' +
       '<g><path d="M830 480 L860 430 L890 480 Z" fill="#e8e4d8"/><rect x="856" y="400" width="4" height="34" fill="#8a7a45"/><circle cx="858" cy="392" r="5" fill="#ffb84d"/></g>' +
       '<g>' +
       '<ellipse cx="480" cy="578" rx="130" ry="9" fill="rgba(190,205,255,.13)"/>' +
       '<g fill="none" stroke="#8a7a45" stroke-width="3"><circle cx="66" cy="566" r="24"/><circle cx="66" cy="566" r="16"/><circle cx="66" cy="566" r="8"/></g>' +
       '<g><ellipse cx="128" cy="552" rx="20" ry="7" fill="#6b4a1e"/><rect x="108" y="552" width="40" height="26" rx="4" fill="#7a5220" stroke="#3a2a10" stroke-width="2"/><ellipse cx="128" cy="552" rx="20" ry="7" fill="#4a3419"/></g>' +
-      '<g><path d="M545 528 L650 528 L640 596 L556 596 Z" fill="rgba(120,140,180,.16)" stroke="#6b7a9e" stroke-width="2"/>' +
-      '<g stroke="#6b7a9e" stroke-width="1.5"><line x1="570" y1="528" x2="576" y2="596"/><line x1="598" y1="528" x2="600" y2="596"/><line x1="624" y1="528" x2="622" y2="596"/><line x1="545" y1="550" x2="650" y2="550"/><line x1="548" y1="573" x2="646" y2="573"/></g></g>' +
+      gate +
       '<g transform="translate(-30,-4)"><rect x="908" y="528" width="14" height="66" rx="5" fill="#4a3419" stroke="#2c1f0e" stroke-width="2"/><circle cx="915" cy="528" r="9" fill="#3a2c17"/><g fill="none" stroke="#8a7a45" stroke-width="3"><circle cx="915" cy="588" r="12"/><circle cx="915" cy="588" r="6"/></g></g>' +
       '<g fill="#8a7a45"><circle cx="250" cy="536" r="2.5"/><circle cx="250" cy="586" r="2.5"/><circle cx="560" cy="536" r="2.5"/><circle cx="780" cy="536" r="2.5"/><circle cx="780" cy="586" r="2.5"/></g>' +
       '</g>' +
@@ -123,6 +135,7 @@
       '<g><rect x="790" y="120" width="120" height="360" rx="8" fill="#1c150c" stroke="#3a2c17" stroke-width="4"/>' +
       '<rect x="794" y="150" width="3" height="322" fill="rgba(255,210,122,.4)"/><rect x="800" y="474" width="100" height="5" fill="rgba(255,210,122,.5)"/>' +
       '<rect x="828" y="138" width="44" height="20" rx="3" fill="#6b5a2e" stroke="#c9a13a" stroke-width="2"/><text x="850" y="153" text-anchor="middle" fill="#ffd27a" font-size="13">上楼</text>' +
+      '<g class="stairs-arrow"><path d="M850 322 L868 348 L832 348 Z" fill="#ffd27a"/><rect x="846" y="348" width="8" height="36" fill="#ffd27a"/></g>' +
       '<g stroke="#3a2c17" stroke-width="3"><line x1="790" y1="200" x2="910" y2="200"/><line x1="790" y1="280" x2="910" y2="280"/><line x1="790" y1="360" x2="910" y2="360"/></g>' +
       '<g stroke="#0f0b06" stroke-width="2" opacity=".75"><line x1="818" y1="368" x2="818" y2="466"/><line x1="850" y1="368" x2="850" y2="466"/><line x1="882" y1="368" x2="882" y2="466"/></g>' +
       '<g stroke="#5e4423" stroke-width="1.5" opacity=".8"><line x1="824" y1="368" x2="824" y2="466"/><line x1="856" y1="368" x2="856" y2="466"/><line x1="888" y1="368" x2="888" y2="466"/></g></g>' +
@@ -200,10 +213,10 @@
       ? '<ellipse cx="480" cy="250" rx="66" ry="86" fill="rgba(180,220,255,.34)" stroke="#c9d6e8" stroke-width="4"/><ellipse cx="462" cy="222" rx="20" ry="30" fill="rgba(255,255,255,.5)"/><g class="lens-glint"><path d="M512 196 L516 208 L528 212 L516 216 L512 228 L508 216 L496 212 L508 208 Z" fill="#ffffff"/></g>'
       : '<ellipse cx="480" cy="250" rx="66" ry="86" fill="none" stroke="#8a7a45" stroke-width="4" stroke-dasharray="10 8"/><text x="480" y="256" text-anchor="middle" fill="#ffb84d" font-size="15">透镜座空着</text>';
     var flame = state.lampLit
-      ? '<circle cx="480" cy="330" r="90" fill="rgba(255,200,100,.30)"/><g class="flame-flicker"><ellipse cx="480" cy="330" rx="16" ry="26" fill="#ffd27a"/><ellipse cx="480" cy="330" rx="8" ry="14" fill="#fff3c9"/></g>'
+      ? '<circle class="lamp-breathe" cx="480" cy="330" r="90" fill="rgba(255,200,100,.30)"/><g class="flame-flicker"><ellipse cx="480" cy="330" rx="16" ry="26" fill="#ffd27a"/><ellipse cx="480" cy="330" rx="8" ry="14" fill="#fff3c9"/></g>'
       : '<ellipse cx="480" cy="330" rx="10" ry="16" fill="#3a3f5e"/>';
     var beams = state.lampLit
-      ? '<g class="beam-sweep"><polygon points="480,250 960,120 960,380" fill="rgba(255,225,150,.20)"/><polygon points="480,250 0,140 0,360" fill="rgba(255,225,150,.12)"/></g>'
+      ? '<g class="beam-sweep lamp-breathe"><polygon points="480,250 960,120 960,380" fill="rgba(255,225,150,.20)"/><polygon points="480,250 0,140 0,360" fill="rgba(255,225,150,.12)"/></g>'
       : '';
     return '<svg viewBox="0 0 960 600" preserveAspectRatio="xMidYMid slice">' +
       '<defs><linearGradient id="lrSky" x1="0" y1="0" x2="0" y2="1">' +
@@ -329,6 +342,8 @@
     var st = S.state;
     var slots = $('invSlots');
     slots.innerHTML = '';
+    /* 第 9 轮：有选中物品时容器加标记，未选中格降暗、选中格高亮 */
+    slots.classList.toggle('has-selection', !!st.selectedItem);
     var total = 6;
     for (var i = 0; i < total; i++) {
       var id = st.inventory[i];
@@ -416,11 +431,13 @@
   function showWin() {
     var st = S.state;
     $('winStats').textContent = '通关时间 ' + S.clockText() + '（天亮前） · 点击 ' + st.clicks + ' 次 · 四个场景全部走完';
+    /* 第 9 轮：按实际点击数给一句评语 */
+    $('winVerdict').textContent = st.clicks <= 15 ? '一气呵成，守夜人的教科书一夜' : (st.clicks <= 20 ? '稳稳当当' : '磕磕绊绊也算守住了');
     var ov = $('winOverlay');
     ov.hidden = false;
-    /* 第 8 轮（新清单）：先演 3 拍约 6 秒（光束扫 2 次、船靠岸、天亮时钟跳 05:00），再出卡 */
+    /* 第 8 轮（新清单）：先演 3 拍约 6 秒（光束扫 2 次、船靠岸、天色变淡），再出卡 */
     ov.classList.add('performing');
-    winTimers.push(setTimeout(function () { $('clockTime').textContent = '05:00'; }, 5000));
+    /* 第 9 轮（新清单）：结尾时钟口径定死 04:40——时钟不再跳 05:00，和战绩、天亮前口径一致 */
     winTimers.push(setTimeout(function () {
       ov.classList.remove('performing');
       var btn = $('playAgainBtn');

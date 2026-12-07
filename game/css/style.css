@@ -157,7 +157,9 @@ button:focus-visible { outline: 3px solid #ffd27a; outline-offset: 2px; }
 .inv-slot.filled { border-style: solid; border-color: #8a7a45; background: #1b2347; }
 .inv-slot .inv-icon { font-size: 24px; line-height: 1; }
 .inv-slot .inv-name { font-size: 11px; margin-top: 2px; text-align: center; line-height: 1.2; }
-.inv-slot.selected { outline: 3px solid #ffd27a; background: #3a2f14; }
+.inv-slot.selected { outline: 3px solid #ffd27a; background: #3a2f14; position: relative; box-shadow: 0 0 14px rgba(255, 210, 122, .45); }
+.inv-slot.selected::after { content: ''; position: absolute; top: -9px; left: 50%; transform: translateX(-50%); border: 5px solid transparent; border-top: 6px solid #ffd27a; }
+.inv-slots.has-selection .inv-slot.filled:not(.selected) { opacity: .5; }
 .inv-slot:hover.filled { background: #28315c; }
 .inv-hint { flex: none; max-width: 250px; font-size: 12px; color: #b9c0dd; line-height: 1.5; }
 
@@ -273,6 +275,18 @@ button:focus-visible { outline: 3px solid #ffd27a; outline-offset: 2px; }
 @keyframes winShip { 0% { transform: translateX(-80px); } 70%, 100% { transform: translateX(150px); } }
 .win-card { transition: opacity .8s ease, transform .8s ease; }
 .win.performing .win-card { opacity: 0; transform: translateY(14px); pointer-events: none; }
+.win-verdict { margin: 2px 0 0; color: #ffd27a; font-size: 15px; letter-spacing: .08em; }
+/* 第 9 轮：灯室灯光/光束明暗呼吸（4 秒一循环，0.85↔1） */
+.lamp-breathe { animation: lampBreathe 4s ease-in-out infinite alternate; }
+.beam-sweep.lamp-breathe { animation: beamSweep 7s ease-in-out infinite, lampBreathe 4s ease-in-out infinite alternate; }
+@keyframes lampBreathe { from { opacity: .85; } to { opacity: 1; } }
+/* 第 9 轮（新清单）：码头雾气缓缓漂移（对着开场白「船在雾里等光」） */
+.fog-drift { animation: fogDrift 26s ease-in-out infinite alternate; }
+.fog-drift2 { animation: fogDrift 38s ease-in-out infinite alternate-reverse; }
+@keyframes fogDrift { from { transform: translateX(-46px); } to { transform: translateX(46px); } }
+/* 第 9 轮：大厅上楼门箭头呼吸发亮 */
+.stairs-arrow { animation: stairsPulse 2.2s ease-in-out infinite; }
+@keyframes stairsPulse { 0%, 100% { opacity: .35; } 50% { opacity: .95; } }
 /* 第 8 轮（新清单）：提示第二级按钮 */
 .more-hint { margin-left: 10px; padding: 2px 12px; font-size: 13px; color: #ffd27a; background: rgba(255, 210, 122, .12); border: 1px solid rgba(255, 210, 122, .45); border-radius: 999px; cursor: pointer; white-space: nowrap; }
 .more-hint:hover { background: rgba(255, 210, 122, .22); }
