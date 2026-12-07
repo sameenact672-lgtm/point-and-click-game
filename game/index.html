@@ -25,6 +25,11 @@
     </div>
   </header>
 
+  <div class="clue-bar" id="clueBar" hidden>
+    <span class="clue-label">线索</span>
+    <span class="clue-chips" id="clueChips"></span>
+  </div>
+
   <main class="stage" id="stage" aria-label="游戏场景">
     <div class="scene-art" id="sceneArt"></div>
     <div class="hotspots" id="hotspots"></div>
@@ -106,6 +111,7 @@
     <span class="speaker" id="speaker">守夜人</span>
     <span class="line" id="dialogueLine">午夜了，灯塔熄了。船还在海上等光——天亮前，我得把它点亮。</span>
     <button type="button" class="more-hint" id="moreHintBtn" hidden>再具体一点</button>
+    <div class="line-history" id="lineHistory" aria-label="最近台词回看"></div>
   </section>
 
   <section class="inventory" aria-label="物品栏">

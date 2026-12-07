@@ -60,6 +60,10 @@
     if (hot.id === 'generator' && itemId === 'gear') { installGear(); return; }
     if (hot.id === 'lensMount' && itemId === 'lens') { installLens(); return; }
     if (hot.id === 'wick' && itemId === 'match') { lightLamp(); return; }
+    /* 第 10 轮：4 句专属近似台词（差一点用对地方的方向句）；火柴点未装透镜的灯芯走 lightLamp 里已有的专属句 */
+    if (hot.id === 'lensMount' && itemId === 'gear') { R.say('守夜人', '齿轮是给发电机咬合的，灯座上没有它咬的齿口。'); blip('bad'); return; }
+    if (hot.id === 'generator' && itemId === 'lens') { R.say('守夜人', '透镜是灯室的眼睛，装在发电机上，它可看不见海。'); blip('bad'); return; }
+    if (hot.id === 'wick' && itemId === 'oil') { R.say('守夜人', '煤油得先倒进油灯里，干灯芯直接浇油，只会冒烟点不着。'); blip('bad'); return; }
     R.say('守夜人', '把「' + item.name + '」用在「' + hot.label + '」上，没什么反应。换个地方试试。');
     blip('bad');
   }
@@ -378,6 +382,17 @@
       }
       R.say('守夜人', D.SCENES[0].intro);
       blip('click');
+      /* 第 10 轮：教学位——开场白后船的热点闪两下，守夜人点名第一步 */
+      setTimeout(function () {
+        var st = S.state;
+        if (st.scene !== 'dock' || st.crateOpened || st.won) return;
+        var ship = document.querySelector('[data-hotspot="ship"]');
+        if (ship) {
+          ship.classList.add('teach');
+          setTimeout(function () { ship.classList.remove('teach'); }, 1900);
+        }
+        R.say('守夜人', '先看看那艘船，它在等光。');
+      }, 2400);
     });
     document.getElementById('hotspots').addEventListener('click', function (e) {
       var t = e.target.closest('.hotspot');

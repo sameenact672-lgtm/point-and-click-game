@@ -110,7 +110,7 @@
       '<path d="M703 221 L718 197 L733 221 Z" fill="#e8e4d8"/><rect x="716" y="184" width="4" height="26" fill="#8a7a45"/><circle cx="740" cy="180" r="10" fill="#f4ead0"/></g>' +
       '<g><line x1="732" y1="280" x2="732" y2="306" stroke="#3a2c17" stroke-width="4"/>' +
       '<path d="M716 306 L748 306 L742 330 L722 330 Z" fill="#2c2113" stroke="#6b5a2e" stroke-width="2"/>' +
-      '<ellipse cx="732" cy="326" rx="10" ry="7" fill="' + (lit ? '#ffd27a' : '#3a3f5e') + '"/></g>' +
+      (lit ? '<g class="flame-flicker"><ellipse cx="732" cy="326" rx="10" ry="7" fill="#ffd27a"/></g>' : '<ellipse cx="732" cy="326" rx="10" ry="7" fill="#3a3f5e"/>') + '</g>' +
       '<g><line x1="48" y1="0" x2="48" y2="480" stroke="#4a3419" stroke-width="9"/>' +
       '<line x1="48" y1="0" x2="48" y2="480" stroke="#6b5a2e" stroke-width="3"/>' +
       '<g fill="#6b5a2e"><rect x="38" y="120" width="20" height="10" rx="3"/><rect x="38" y="300" width="20" height="10" rx="3"/></g></g>' +
@@ -291,6 +291,7 @@
     if (h.id === 'generator') return st.powerOn;
     if (h.id === 'lensMount') return st.lensInstalled;
     if (h.id === 'wick') return st.lampLit;
+    if (h.id === 'door') return st.doorUnlocked;
     return false;
   }
 
@@ -309,7 +310,8 @@
       b.dataset.hotspot = h.id;
       b.setAttribute('aria-label', h.label);
       b.innerHTML = '<span class="hs-icon" aria-hidden="true">' + h.icon + '</span>' +
-        '<span class="hs-tag">' + h.label + '</span>';
+        '<span class="hs-tag">' + h.label + '</span>' +
+        (hotspotUsed(h) ? '<span class="hs-check" aria-hidden="true">✓</span>' : '');
       box.appendChild(b);
     });
     /* 导航按钮 */
@@ -351,7 +353,7 @@
         var item = D.ITEMS[id];
         var b = document.createElement('button');
         b.type = 'button';
-        b.className = 'inv-slot filled' + (st.selectedItem === id ? ' selected' : '');
+        b.className = 'inv-slot filled' + (st.selectedItem === id ? ' selected' : '') + (id === 'lampFull' ? ' lamp-full' : '');
         b.dataset.item = id;
         b.setAttribute('aria-label', item.name + '：' + item.desc);
         b.innerHTML = '<span class="inv-icon" aria-hidden="true">' + item.icon + '</span>' +
@@ -370,8 +372,15 @@
   }
 
   var typeTimer = null;
+  var lineHist = [];
   function say(speaker, line) {
     $('speaker').textContent = speaker;
+    /* 第 10 轮：台词栏保留最近 3 句可回看 */
+    lineHist.push(String(line));
+    if (lineHist.length > 3) lineHist.shift();
+    $('lineHistory').innerHTML = lineHist.map(function (t, i) {
+      return '<div class="lh-line' + (i === lineHist.length - 1 ? ' lh-latest' : '') + '">' + t + '</div>';
+    }).join('');
     var dl = $('dialogueLine');
     if (pendingLineFade) {
       pendingLineFade = false;
@@ -455,6 +464,21 @@
   function renderAll() {
     renderScene();
     renderInventory();
+    renderClues();
+  }
+
+  /* 第 10 轮：线索常驻条——关键线索拿到后挂在目标栏下，随时可看 */
+  function renderClues() {
+    var st = S.state;
+    var chips = [];
+    if (st.diaryRead) chips.push('1897 · 灯塔落成年份');
+    if (S.hasItem('gear')) chips.push('齿轮 · 装进发电机');
+    if (S.hasItem('lens')) chips.push('透镜 · 装上灯座');
+    var bar = $('clueBar');
+    bar.hidden = chips.length === 0;
+    $('clueChips').innerHTML = chips.map(function (c) {
+      return '<span class="clue-chip">' + c + '</span>';
+    }).join('');
   }
 
   global.LighthouseRender = {

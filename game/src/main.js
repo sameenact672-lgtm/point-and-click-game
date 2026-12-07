@@ -61,7 +61,8 @@
   function playToHall() {
     runSteps([
       hs('ship'), hs('crate'), hs('oilBarrel'), it('oil'), it('lamp'), hs('door'), nav(),
-      hs('darkHall'), hs('diary'), hs('drawer'), keypad()
+      hs('darkHall'), hs('diary'), hs('drawer'), keypad(),
+      it('gear') /* 第 10 轮：截图里带上物品选中态 */
     ]);
   }
 
