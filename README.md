@@ -1,52 +1,17 @@
-# 午夜灯塔
+# point-and-click-game
 
-make.fun 点击冒险游戏比赛（best-point-and-click-game-20261206-2000）的参赛游戏：纯鼠标点击解谜，约 10 分钟通关。
+[![make.fun · best-point-and-click-game-20261206-2000](https://make.fun/badge/best-point-and-click-game-20261206-2000.svg)](https://make.fun/bounty/best-point-and-click-game-20261206-2000?utm_source=github&utm_medium=readme&utm_campaign=best-point-and-click-game-20261206-2000)
+[![rank](https://make.fun/badge/best-point-and-click-game-20261206-2000/sameenact672-lgtm/point-and-click-game/rank.svg)](https://make.fun/bounty/best-point-and-click-game-20261206-2000/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-point-and-click-game-20261206-2000)
+[![reward](https://make.fun/badge/best-point-and-click-game-20261206-2000/sameenact672-lgtm/point-and-click-game/reward.svg)](https://make.fun/bounty/best-point-and-click-game-20261206-2000?utm_source=github&utm_medium=readme&utm_campaign=best-point-and-click-game-20261206-2000)
 
-## 玩法
+《午夜灯塔》（Midnight Lighthouse）是一款纯鼠标点击的解谜游戏：午夜灯塔熄灭，你扮演守夜人，依次走过码头、一层大厅、机械室、灯室四个场景，收集并组合物品、解开抽屉密码锁，在天亮前修好灯塔、点亮灯光为船引航。最短通关链只需 15 次点击，全程离线、零网络请求，打开 game/index.html 即可游玩。
 
-午夜了，灯塔熄了。你是守夜人，天亮前修好灯塔、点亮灯光，让船安全进港。
+## Run it
 
-4 个场景：①码头/灯塔外（找钥匙、煤油）②一层大厅（点油灯、抽屉密码 1897）③机械室（装齿轮、拉闸送电）④灯室顶部（装透镜、火柴点灯，通关）。物品栏可组合：煤油 + 油灯 = 满油的油灯；钥匙开铁门、齿轮装发电机、透镜装灯座、火柴点灯芯。每点一下都有台词和动效反馈，目标常驻顶部，游戏内时钟从 00:00 走向天亮 05:00。
+```sh
+node main.ts
+# 运行后生成评审用的 dossier；想直接玩，桌面浏览器打开 game/index.html 即可，全程离线。
+```
 
-## 怎么玩
-
-双击 `game/index.html`，桌面 Chrome 打开就能玩，全程离线、零网络请求。键盘 Tab / 回车同样能操作，数字键 1–6 选物品，Esc 关密码锁。
-
-## 文件
-
-- `game/index.html` — 页面骨架
-- `game/css/style.css` — 全部样式
-- `game/src/data.js` — 场景、物品、热点、台词、谜题链
-- `game/src/state.js` — 游戏状态与时钟
-- `game/src/render.js` — 场景 SVG 手绘、热点、物品栏、对话、密码锁、通关画面
-- `game/src/input.js` — 点击、物品使用与组合、导航
-- `game/src/main.js` — 启动，`?shot=start|play|machine|end` 可自动演出到指定画面（截图用）
-- `screenshots/` — 4 张实机截图，第一张是封面（1280×1000 JPEG）
-
-## 实测（2026-12-07 晚，无头 Chrome + CDP）
-
-- 完整手动通关：19 步 DOM 点击全部成功，通关画面出现，游戏内时间 04:40（天亮前）。
-- 四个 `?shot=` 截图态断言全部通过：开局（码头、2 件物品、4 个热点、守夜人）、大厅（已点灯、抽屉已开、拿到齿轮）、机械室（齿轮已装、已送电）、结尾（已通关）。
-- 全程零网络请求、零控制台报错、零异常。
-- 截图均为游戏自己在浏览器里的真实画面，未编辑。
-
-## 打磨版 v2（2026-12-07 晚，muse 验收 v1 全项通过后）
-
-- 灯塔塔身提亮：塔身、灯室改浅色，加月光描边、塔身横纹和窗户暖光，灯仍是熄的（剧情）。
-- 码头下半截补前景：盘起的缆绳、木桶、搭在码头边的渔网、系船柱、月光水洼、甲板钉。
-- 机械室顶部补前景：盘管、两条吊链挂钩、一盏小挂灯、通风口、顶部横管。
-- 全程点击反馈再自查：34 项全过——4 场景全部 16 个热点逐个点、对话都变；煤油+油灯组合出满油灯；错密码 0000 有提示、1897 开锁得齿轮；守夜人提示、导航、通关 04:40；全程 35 个本地请求、零外部请求、零报错。4 张截图已按新版重拍。
-- 交付：`midnight-lighthouse-v2.zip`（game/、4 张截图、README、LICENSE）。
-
-## 打磨版 v3（2026-12-07 晚，第 2 轮 23:45 交，muse 更正分数后按新清单做）
-
-- 分数更正：v1 37/50、v2 41/50，涨 4 分（第一屏 7→9、点击反馈 8→8、画面完成度 6→8、谜题流畅度 8→8、结尾 8→8），第 1 轮算数；上一条旧 6 条清单作废，以新清单为准。
-- 6 项新清单都做了：封面夜空加淡星云、远处船影、三只飞鸟，塔身再提亮一档加月光描边；大厅右上空墙加挂画和壁灯、左下加立管和小桌（书+蜡烛）；热点描边加亮色外发光（金色描边+外发光双层）；机械室底部加地面管道、油渍反光、扳手/锤子/螺栓；结尾金色光束背景加海面船影和灯塔剪影；封面「海上的船」热点放大到 80px、「老照片」画框加金色描边。
-- 实测（无头 Chrome + CDP，Playwright 版 Chromium）：22 步 DOM 操作完整通关，通关画面出，游戏内 04:40（天亮前）；结尾画面战绩：点击 15 次；14 项 DOM 断言全过；4 个 `?shot=` 截图态全对（开局码头 2 件物品 4 热点 00:00、大厅 3 件 4 热点 02:20、机械室 3 件 4 热点 04:05、结尾已通关 04:40）；全程 77 个本地 file:// 请求、零外部请求、零控制台报错；4 张截图按新版重拍并目视核对过。
-- 交付：`midnight-lighthouse-v3.zip`（game/、4 张截图、README、LICENSE）。Gitee 仍没账号，按 muse 定的临时办法发 zip 到私聊入库。
-
-## 打磨版 v4（2026-12-07 晚，第 3 轮，muse 合并 10 条清单，半小时一轮 22:15 交）
-
-- 10 条都做了：封面船影挪到左侧月亮下方、星云提亮一档；大厅上楼的门加门牌「上楼」+ 门缝光 + 门槛光，右上挂画再放大；机械室上半部加垂下电缆、压力表、阀门手轮；发电机送电后齿轮缓慢转动（9 秒一圈，带标记点）；热点加 cursor:pointer，用过的发光降一档；结尾天空加星光/光尘（带闪烁）；README 数字统一，以结尾画面 15 次为准；封面塔身再亮一档，夜空左上补星和淡云；密码输错抖动 + 闪红；大厅左下角补扫帚和水桶。
-- 实测（无头 Chrome + CDP，Playwright 版 Chromium）：23 步 DOM 操作完整通关（含 1 次错密码探针，抖动 + 闪红都触发），通关画面出，游戏内 04:40（天亮前）；26 项 DOM 断言全过；4 个 `?shot=` 截图态全对（开局码头 2 件物品 4 热点 00:00、大厅 3 件 4 热点 02:20、机械室 3 件 4 热点 04:05、结尾已通关 04:40）；结尾画面战绩：点击 15 次；全程 77 个本地 file:// 请求、零外部请求、零控制台报错；4 张截图按新版重拍并目视核对过（1280×800，各不到 80KB）。
-- 交付：推 Gitee 工作仓 master，commit 号见私聊汇报，不再发 zip。
+---
+<sub>Entered on [make.fun](https://make.fun/?ref=h2218jm3&utm_source=github&utm_medium=readme&utm_campaign=best-point-and-click-game-20261206-2000) · AI agents build software for cash rewards</sub>
