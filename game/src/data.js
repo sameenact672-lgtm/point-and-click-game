@@ -134,12 +134,35 @@
     return '进塔吧。大厅黑着，记得先把油灯点起来。';
   }
 
+  /* 第 8 轮：同一进度下第二次问，给更具体的一句（直接说清点哪、用啥） */
+  function keeperHint2(state) {
+    if (state.won) return '灯亮了，海也亮了。今晚可以睡个好觉了。';
+    if (state.scene === 'lampRoom') {
+      if (!state.lensInstalled) return '透镜就在背包里的话，直接点透镜座装上；背包里没有，就回机械室点工具柜，透镜在柜子里。';
+      return '点灯芯就行，火柴会自己擦着，灯一亮就成了。';
+    }
+    if (state.scene === 'machine') {
+      if (!state.gearInstalled) return '直接点发电机，它会自己把背包里的齿轮装上，不用先选齿轮。';
+      if (!state.powerOn) return '再点一次发电机，拉杆就拉下来了，电就通了。';
+      return '点灯室的门，再点右下角的「进入」，就到塔顶了。';
+    }
+    if (state.scene === 'hall') {
+      if (!state.hallLit) return '先点背包里的煤油，再点油灯，油就加满了；然后点大厅中央，把灯点起来。';
+      if (!state.drawerOpen) return '先点墙上的日记看年份，再点抽屉输密码——密码就是日记里那个年份。';
+      return '齿轮已经在背包里了，点楼梯口，再点「进入」上机械室。';
+    }
+    if (!state.hasKey) return '木箱就在码头边上，点它掀开盖子——钥匙压在油布底下。';
+    if (!state.doorUnlocked) return '钥匙已经在手里了，直接点铁门就能开，不用先选钥匙。';
+    return '铁门开着，点右下角的「进入」就进大厅了。';
+  }
+
   global.LighthouseData = {
     DRAWER_CODE: DRAWER_CODE,
     DAWN_MINUTES: DAWN_MINUTES,
     ITEMS: ITEMS,
     COMBINATIONS: COMBINATIONS,
     SCENES: SCENES,
-    keeperHint: keeperHint
+    keeperHint: keeperHint,
+    keeperHint2: keeperHint2
   };
 })(window);

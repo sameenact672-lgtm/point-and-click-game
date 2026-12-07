@@ -327,7 +327,8 @@
       R.say('守夜人', D.SCENES[index].intro);
       blip('click');
       stage.classList.remove('scene-leaving');
-      sceneSwitching = false;
+      /* 第 8 轮：锁延到淡入结束（再 450ms），淡入期间连点也不跳场景 */
+      setTimeout(function () { sceneSwitching = false; }, 450);
     }, 180);
   }
 
@@ -364,6 +365,8 @@
     }, 1000);
   }
 
+  var hintSig = '';
+  var hintStreak = 0;
   function bindEvents() {
     startIdleWatcher();
     document.getElementById('hotspots').addEventListener('click', function (e) {
@@ -380,7 +383,12 @@
     document.getElementById('keeperBtn').addEventListener('click', function () {
       var st = S.state;
       /* 第 6 轮口径：点守夜人问提示不计点击数 */
-      R.say('守夜人', D.keeperHint(st));
+      /* 第 8 轮：同一进度下第二次问，换更具体的一句；进度一变就从第一句重来 */
+      var sig = progressSig();
+      if (sig !== hintSig) { hintSig = sig; hintStreak = 0; }
+      hintStreak += 1;
+      var line = (hintStreak >= 2 && D.keeperHint2) ? D.keeperHint2(st) : D.keeperHint(st);
+      R.say('守夜人', line);
       blip('click');
     });
     document.getElementById('backBtn').addEventListener('click', function () {

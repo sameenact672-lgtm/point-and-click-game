@@ -45,7 +45,7 @@
       '<path d="M0 470 Q80 458 160 470 T320 470 T480 470 T640 470 T800 470 T960 470"/>' +
       '<path d="M0 520 Q70 510 140 520 T280 520 T420 520 T560 520 T700 520 T840 520 T960 520"/></g>' +
       '<g class="moon-shimmer" stroke="#c9d6e8" stroke-width="3" stroke-linecap="round" opacity=".5"><line x1="128" y1="404" x2="172" y2="404"/><line x1="118" y1="436" x2="182" y2="436"/><line x1="130" y1="468" x2="170" y2="468"/><line x1="122" y1="500" x2="178" y2="500"/></g>' +
-      '<g class="ship-bob" opacity=".85"><path d="M90 372 L170 372 L158 384 L102 384 Z" fill="#0d1526"/><rect x="126" y="344" width="4" height="30" fill="#0d1526"/><path d="M130 346 L156 372 L130 372 Z" fill="#131f38"/><circle cx="128" cy="340" r="3" fill="#ffb84d" opacity=".8"/></g>' +
+      '<g class="ship-bob" opacity=".85"><path d="M90 372 L170 372 L158 384 L102 384 Z" fill="#0d1526"/><rect x="126" y="344" width="4" height="30" fill="#0d1526"/><path d="M130 346 L156 372 L130 372 Z" fill="#131f38"/><circle cx="128" cy="340" r="10" fill="rgba(255,184,77,.25)"/><circle cx="128" cy="340" r="3" fill="#ffb84d" opacity=".8"/></g>' +
       '<g><ellipse cx="685" cy="110" rx="95" ry="70" fill="rgba(190,205,255,.14)"/>' +
       '<rect x="610" y="150" width="150" height="16" rx="4" fill="#55639f"/>' +
       '<path d="M625 150 L635 470 L735 470 L745 150 Z" fill="#5a6aa8"/>' +
@@ -203,7 +203,7 @@
       ? '<circle cx="480" cy="330" r="90" fill="rgba(255,200,100,.30)"/><g class="flame-flicker"><ellipse cx="480" cy="330" rx="16" ry="26" fill="#ffd27a"/><ellipse cx="480" cy="330" rx="8" ry="14" fill="#fff3c9"/></g>'
       : '<ellipse cx="480" cy="330" rx="10" ry="16" fill="#3a3f5e"/>';
     var beams = state.lampLit
-      ? '<polygon points="480,250 960,120 960,380" fill="rgba(255,225,150,.20)"/><polygon points="480,250 0,140 0,360" fill="rgba(255,225,150,.12)"/>'
+      ? '<g class="beam-sweep"><polygon points="480,250 960,120 960,380" fill="rgba(255,225,150,.20)"/><polygon points="480,250 0,140 0,360" fill="rgba(255,225,150,.12)"/></g>'
       : '';
     return '<svg viewBox="0 0 960 600" preserveAspectRatio="xMidYMid slice">' +
       '<defs><linearGradient id="lrSky" x1="0" y1="0" x2="0" y2="1">' +
@@ -369,11 +369,12 @@
     var full = String(line);
     var i = 0;
     dl.textContent = '';
+    /* 第 8 轮：放慢到每字约 30ms，一句开场白约 1 秒出完 */
     typeTimer = setInterval(function () {
-      i += 2;
+      i += 1;
       dl.textContent = full.slice(0, i);
       if (i >= full.length) { clearInterval(typeTimer); typeTimer = null; }
-    }, 16);
+    }, 30);
   }
 
   /* ---- 密码锁 ---- */

@@ -249,6 +249,9 @@ button:focus-visible { outline: 3px solid #ffd27a; outline-offset: 2px; }
 @keyframes flameFlicker { 0%, 100% { transform: scale(1, 1); } 30% { transform: scale(1.05, 1.1); } 60% { transform: scale(.96, .94); } }
 .lens-glint { transform-box: fill-box; transform-origin: center; animation: lensGlint 3.2s ease-in-out infinite; }
 @keyframes lensGlint { 0%, 100% { opacity: .35; } 50% { opacity: 1; } }
+/* 第 8 轮：点亮后光束以灯为心轻微左右扫动 */
+.beam-sweep { transform-box: fill-box; transform-origin: center; animation: beamSweep 7s ease-in-out infinite; }
+@keyframes beamSweep { 0%, 100% { transform: rotate(-2.5deg); } 50% { transform: rotate(2.5deg); } }
 @keyframes keeperFlash {
   0%, 100% { filter: drop-shadow(0 0 0 rgba(255, 210, 122, 0)); }
   50% { filter: drop-shadow(0 0 14px rgba(255, 210, 122, .95)); }
